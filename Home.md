@@ -4,8 +4,15 @@ rcloud.dcplot is a library for running [dc.js](https://github.com/dc-js/dc.js) i
 
 #### Set the fonts/size?
 
-Inject custom css rules into your notebook by adding assets named `rcloud-*.css`. Take a look at dc.css (or use the elements browser of your browser) to see what is customizable.
+Inject custom css rules using `rcloud.install.css`, passing the URI to a CSS asset in your notebook, e.g.
+
+```
+rcloud.install.css('/notebook.R/0a31c14161b9b996c9fb/foo.css')
+```
+This must be after the rcloud.dcplot library is loaded with `require` or `library`.
+
+Take a look at dc.css (or use the elements browser of your browser) to see what is customizable. Your rules need to be at least as specific as the rules in dc.css.
 
 #### Change the placement/layout of the charts in the page?
 
-dc.js adds the class `dc-chart` to the element you pass as the root. Then it sets `float: left` in dc.css. As of rcloud.dcplot 0.4, you will be able to change this through custom css rules.
+dc.js adds the class `dc-chart` to the element you pass as the root. Then it sets `float: left` in dc.css. Override this in your custom CSS as described above. 
